@@ -183,7 +183,7 @@ BEGIN
     IF p_cnpj IS NULL THEN RETURN 91; END IF;
     SET n = REGEXP_REPLACE(p_cnpj, '[^0-9]', '');
     IF CHAR_LENGTH(n) <> 14 OR n = REPEAT(SUBSTRING(n, 1, 1), 14) THEN
-        RETURN 92;
+        RETURN CHAR_LENGTH(n);
     END IF;
     SET i = 1; SET soma = 0;
     WHILE i <= 12 DO
