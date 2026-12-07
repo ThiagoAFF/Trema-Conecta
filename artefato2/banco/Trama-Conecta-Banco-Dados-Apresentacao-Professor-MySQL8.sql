@@ -180,10 +180,10 @@ BEGIN
     DECLARE soma INT DEFAULT 0;
     DECLARE d1 INT;
     DECLARE d2 INT;
-    IF p_cnpj IS NULL THEN RETURN 91; END IF;
+    IF p_cnpj IS NULL THEN RETURN 0; END IF;
     SET n = REGEXP_REPLACE(p_cnpj, '[^0-9]', '');
-    IF CHAR_LENGTH(n) <> 14 OR n = REPEAT(SUBSTRING(n, 1, 1), 14) THEN
-        RETURN CHAR_LENGTH(n);
+    IF CHAR_LENGTH(n) <> 14 OR CHAR_LENGTH(REPLACE(n, SUBSTRING(n, 1, 1), '')) = 0 THEN
+        RETURN 0;
     END IF;
     SET i = 1; SET soma = 0;
     WHILE i <= 12 DO
@@ -192,7 +192,7 @@ BEGIN
         SET i = i + 1;
     END WHILE;
     SET d1 = IF(MOD(soma,11) < 2, 0, 11 - MOD(soma,11));
-    IF d1 <> CAST(SUBSTRING(n,13,1) AS UNSIGNED) THEN RETURN 71; END IF;
+    IF d1 <> CAST(SUBSTRING(n,13,1) AS UNSIGNED) THEN RETURN 0; END IF;
     SET i = 1; SET soma = 0;
     WHILE i <= 13 DO
         SET soma = soma + CAST(SUBSTRING(n,i,1) AS UNSIGNED)
@@ -200,7 +200,7 @@ BEGIN
         SET i = i + 1;
     END WHILE;
     SET d2 = IF(MOD(soma,11) < 2, 0, 11 - MOD(soma,11));
-    RETURN IF(d2 = CAST(SUBSTRING(n,14,1) AS UNSIGNED), 1, 72);
+    RETURN IF(d2 = CAST(SUBSTRING(n,14,1) AS UNSIGNED), 1, 0);
 END$$
 
 -- EMPRESAS: CNPJ normalizado e validado antes de inserir/alterar.
