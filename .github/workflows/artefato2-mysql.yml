@@ -1,0 +1,43 @@
+name: Artefato 2 MySQL
+on:
+  push:
+    branches:
+      - academico/artefato-2-mysql
+  workflow_dispatch:
+
+jobs:
+  demonstracao:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: trama_root_local
+          MYSQL_DATABASE: trama_conecta
+          MYSQL_USER: trama_demo
+          MYSQL_PASSWORD: trama_demo_local
+        ports:
+          - 3307:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -u root -ptrama_root_local --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          cache-dependency-path: artefato2/pom.xml
+      - name: Instalar cliente MySQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y default-mysql-client
+      - name: Importar estrutura e triggers
+        run: |
+          mysql -h 127.0.0.1 -P 3307 -u root -ptrama_root_local < artefato2/banco/Trama-Conecta-Banco-Dados-Apresentacao-Professor-MySQL8.sql
+      - name: Verificar conexao, cadastro, trigger e relatorio
+        working-directory: artefato2
+        run: mvn -B -ntp compile exec:java
