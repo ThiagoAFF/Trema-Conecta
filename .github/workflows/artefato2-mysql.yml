@@ -37,7 +37,9 @@ jobs:
           sudo apt-get install -y default-mysql-client
       - name: Importar estrutura e triggers
         run: |
-          mysql -h 127.0.0.1 -P 3307 -u root -ptrama_root_local < artefato2/banco/Trama-Conecta-Banco-Dados-Apresentacao-Professor-MySQL8.sql
+          head -n 454 artefato2/banco/Trama-Conecta-Banco-Dados-Apresentacao-Professor-MySQL8.sql | mysql -h 127.0.0.1 -P 3307 -u root -ptrama_root_local
+          mysql -h 127.0.0.1 -P 3307 -u root -ptrama_root_local -D trama_conecta -N -e "SELECT REGEXP_REPLACE('12.345.678/0001-95','[^0-9]',''), fn_trama_cnpj_valido('12.345.678/0001-95'), fn_trama_cnpj_valido('12345678000195')"
+          tail -n +455 artefato2/banco/Trama-Conecta-Banco-Dados-Apresentacao-Professor-MySQL8.sql | mysql -h 127.0.0.1 -P 3307 -u root -ptrama_root_local
       - name: Verificar conexao, cadastro, trigger e relatorio
         working-directory: artefato2
         run: mvn -B -ntp compile exec:java
