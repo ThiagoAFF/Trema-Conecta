@@ -180,10 +180,10 @@ BEGIN
     DECLARE soma INT DEFAULT 0;
     DECLARE d1 INT;
     DECLARE d2 INT;
-    IF p_cnpj IS NULL THEN RETURN 0; END IF;
+    IF p_cnpj IS NULL THEN RETURN 91; END IF;
     SET n = REGEXP_REPLACE(p_cnpj, '[^0-9]', '');
     IF CHAR_LENGTH(n) <> 14 OR n = REPEAT(SUBSTRING(n, 1, 1), 14) THEN
-        RETURN 0;
+        RETURN 92;
     END IF;
     SET i = 1; SET soma = 0;
     WHILE i <= 12 DO
