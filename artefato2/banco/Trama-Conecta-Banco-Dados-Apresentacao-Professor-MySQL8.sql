@@ -192,7 +192,7 @@ BEGIN
         SET i = i + 1;
     END WHILE;
     SET d1 = IF(MOD(soma,11) < 2, 0, 11 - MOD(soma,11));
-    IF d1 <> CAST(SUBSTRING(n,13,1) AS UNSIGNED) THEN RETURN 0; END IF;
+    IF d1 <> CAST(SUBSTRING(n,13,1) AS UNSIGNED) THEN RETURN 71; END IF;
     SET i = 1; SET soma = 0;
     WHILE i <= 13 DO
         SET soma = soma + CAST(SUBSTRING(n,i,1) AS UNSIGNED)
@@ -200,7 +200,7 @@ BEGIN
         SET i = i + 1;
     END WHILE;
     SET d2 = IF(MOD(soma,11) < 2, 0, 11 - MOD(soma,11));
-    RETURN IF(d2 = CAST(SUBSTRING(n,14,1) AS UNSIGNED), 1, 0);
+    RETURN IF(d2 = CAST(SUBSTRING(n,14,1) AS UNSIGNED), 1, 72);
 END$$
 
 -- EMPRESAS: CNPJ normalizado e validado antes de inserir/alterar.
