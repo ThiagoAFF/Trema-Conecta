@@ -39,7 +39,9 @@ jobs:
         run: |
           head -n 454 artefato2/banco/Trama-Conecta-Banco-Dados-Apresentacao-Professor-MySQL8.sql | mysql -h 127.0.0.1 -P 3307 -u root -ptrama_root_local
           mysql -h 127.0.0.1 -P 3307 -u root -ptrama_root_local -D trama_conecta -N -e "SELECT REGEXP_REPLACE('12.345.678/0001-95','[^0-9]',''), fn_trama_cnpj_valido('12.345.678/0001-95'), fn_trama_cnpj_valido('12345678000195')"
-          tail -n +455 artefato2/banco/Trama-Conecta-Banco-Dados-Apresentacao-Professor-MySQL8.sql | mysql -h 127.0.0.1 -P 3307 -u root -ptrama_root_local
+          mysql -h 127.0.0.1 -P 3307 -u root -ptrama_root_local -D trama_conecta -N -e "SELECT CHAR_LENGTH(REGEXP_REPLACE('12.345.678/0001-95','[^0-9]','')), REGEXP_REPLACE('12.345.678/0001-95','[^0-9]','') = REPEAT('1',14)"
+          mysql -h 127.0.0.1 -P 3307 -u root -ptrama_root_local -D trama_conecta -N -e "WITH RECURSIVE pos(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM pos WHERE i<13) SELECT SUM(IF(i<=12,CAST(SUBSTRING('12345678000195',i,1) AS UNSIGNED)*CAST(SUBSTRING('543298765432',i,1) AS UNSIGNED),0)), SUM(CAST(SUBSTRING('12345678000195',i,1) AS UNSIGNED)*CAST(SUBSTRING('6543298765432',i,1) AS UNSIGNED)) FROM pos"
+          tail -n +455 artefato2/banco/Trama-Conecta-Banco-Dados-Apresentacao-Professor-MySQL8.sql | mysql -h 127.0.0.1 -P 3307 -u root -ptrama_root_local -D trama_conecta
       - name: Verificar conexao, cadastro, trigger e relatorio
         working-directory: artefato2
         run: mvn -B -ntp compile exec:java
